@@ -1,30 +1,45 @@
 # LittClinic — Küçük Klinik Yönetim Yazılımı
 
-LittClinic; küçük ve orta ölçekli sağlık işletmeleri için geliştirilmiş modüler bir klinik yönetim paneli ve
-içerik yönetimli kurumsal web sitesidir. Hasta kayıtları, randevu takvimi, laboratuvar ve numune süreçleri,
-kasa/finans, personel, puantaj, maaş hesabı, SMS/WhatsApp hatırlatmaları, barkod etiket yazdırma ve raporlama
-modüllerini tek uygulamada birleştirir.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777bb4?logo=php&logoColor=white)](backend/composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-13-ff2d20?logo=laravel&logoColor=white)](backend/composer.json)
+[![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vue.js&logoColor=white)](frontend/package.json)
+[![Node](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](frontend/package.json)
 
-> **Not:** Bu depo anonimleştirilmiş bir sürümdür. Gerçek hasta, personel, kurum veya müşteri verisi içermez;
-> örnek içerik, adres, telefon ve e-posta bilgileri kurgusaldır. Canlı kullanım için kendi `.env` ve
-> veritabanınızı yapılandırın.
+LittClinic; küçük ve orta ölçekli sağlık işletmeleri için geliştirilmiş modüler bir **klinik yönetim
+paneli** ve **içerik yönetimli kurumsal web sitesidir**. Hasta kayıtları, randevu takvimi,
+laboratuvar ve numune süreçleri, kasa/finans, personel, puantaj, maaş hesabı, SMS/WhatsApp
+hatırlatmaları, barkod etiket yazdırma ve raporlama modüllerini tek uygulamada birleştirir.
+
+> **Açık kaynak ve anonim sürüm:** Bu depo anonimleştirilmiş bir sürümdür. Gerçek hasta, personel,
+> kurum veya müşteri verisi içermez; tüm örnek içerik, adres, telefon ve e-posta bilgileri
+> kurgusaldır. Canlı kullanım için kendi `.env`, veritabanı ve hukuki metinlerinizi yapılandırın.
+
+## İçindekiler
+
+- [Özellikler](#özellikler)
+- [Teknoloji](#teknoloji)
+- [Hızlı Başlangıç](#hızlı-başlangıç)
+- [Dokümantasyon](#dokümantasyon)
+- [Katkıda Bulunma](#katkıda-bulunma)
+- [Lisans](#lisans)
 
 ## Özellikler
 
-- **Hastalar:** Hasta dosyası, çoklu iletişim kaydı, notlar, belgeler, etiketler, izinler, geçmiş ve
-  “İşlem yapılmayacak” işareti.
-- **Randevular:** Gün / hafta / ay takvimi, çakışma tespiti ve alternatif saat önerileri, iptal / yeniden
-  aktifleştirme, ulaşım planı ve toplu randevu.
+- **Hastalar:** Hasta dosyası, çoklu iletişim kaydı (SMS/WhatsApp izinleri ayrı), notlar, belgeler,
+  etiketler, geçmiş ve “İşlem yapılmayacak” işareti.
+- **Randevular:** Gün / hafta / ay takvimi, çakışma tespiti ve alternatif saat önerileri, iptal /
+  yeniden aktifleştirme, ulaşım planı, toplu randevu ve WhatsApp bağlantısı.
 - **Laboratuvar:** Tahlil talepleri, numune toplama, barkodlu etiket yazdırma (Zebra EPL2), durum takibi.
-- **Kasa ve finans:** Gelir / gider hareketleri, hasta faturaları, tahsilat, taksitli dağıtım, avans/alacak,
-  tedarikçiler, şirket raporları, gün sonu kapanışı.
-- **Personel:** Personel kaydı ile panel kullanıcısını birlikte oluşturma, rol ve yetki yönetimi, puantaj
-  (giriş/çıkış, vardiya, izin, düzeltme), saatlik ücret ve aylık maaş hak ediş ekranı.
-- **Bildirimler:** Randevu hatırlatmaları için SMS (Netgsm) ve WhatsApp Business entegrasyonu, şablonlar,
-  gönderim geçmişi; panel içi kişisel hatırlatıcılar.
-- **Kurumsal web sitesi:** Yönetilebilir sayfalar, menüler, hizmet kataloğu, S.S.S., referanslar, medya
-  kütüphanesi, SEO ve iletişim formu.
-- **Raporlar:** Rol bazlı dashboard, personel iş yükü, finans ve puantaj raporları, CSV dışa aktarma.
+- **Kasa ve finans:** Gelir / gider hareketleri, hasta faturaları, tahsilat dağıtımı, avans/alacak
+  takibi, tedarikçiler, şirket raporları ve gün sonu kapanışı.
+- **Personel:** Personel kaydı ile panel hesabını birlikte oluşturma, rol/yetki yönetimi, puantaj
+  (giriş/çıkış, vardiya, izin, düzeltme) ve saatlik ücret bazlı aylık maaş ekranı.
+- **Bildirimler:** SMS (Netgsm) ve WhatsApp Business entegrasyonu, şablonlar, gönderim geçmişi,
+  panel içi kişisel hatırlatıcılar.
+- **Kurumsal web sitesi:** Yönetilebilir sayfalar, menüler, hizmet kataloğu, S.S.S., medya kütüphanesi,
+  SEO ve iletişim formu.
+- **Raporlar:** Role duyarlı dashboard, personel iş yükü, finans ve puantaj raporları, CSV dışa aktarma.
 
 ## Teknoloji
 
@@ -36,7 +51,7 @@ modüllerini tek uygulamada birleştirir.
 | Kuyruk / önbellek | Database (yerel) / Redis (üretim) |
 | Etiket yazıcı | Node.js 20+ printer agent (EPL2 / Zebra TLP 2844) |
 
-## Kurulum (yerel)
+## Hızlı Başlangıç
 
 Gereksinimler: PHP 8.3+, Composer, Node.js 20+ ve npm.
 
@@ -65,62 +80,65 @@ php artisan serve             # http://127.0.0.1:8000
 
 - Panel girişi: `http://127.0.0.1:8000/login`
 - Kurumsal site: `http://127.0.0.1:8000/site`
-- İlk admin hesabı `.env` içindeki `LITTCLINIC_ADMIN_EMAIL` / `LITTCLINIC_ADMIN_PASSWORD` değerleriyle
-  `php artisan db:seed` sırasında oluşturulur. Şifre boş bırakılırsa güvenli rastgele bir şifre üretilir
-  ve konsola yazılır.
+- Sağlık kontrolü: `http://127.0.0.1:8000/up`
 
-Geliştirme sırasında HMR için frontend ayrı çalıştırılabilir:
+İlk admin hesabı `.env` içindeki `LITTCLINIC_ADMIN_EMAIL` / `LITTCLINIC_ADMIN_PASSWORD` değerleriyle
+`php artisan db:seed` sırasında oluşturulur. Parola boş bırakılırsa güvenli rastgele bir parola
+üretilir ve konsola yazılır; varsayılan parola saklanmaz.
+
+Geliştirme sırasında HMR için frontend’i ayrı çalıştırabilirsiniz:
 
 ```bash
 cd backend && php artisan serve
 cd frontend && npm run dev    # http://localhost:5173 (proxy: /api, /site, /storage)
 ```
 
-## Ortam Değişkenleri
+## Dokümantasyon
 
-Tüm anahtarlar için `backend/.env.example` dosyasına bakın. Başlıcaları:
+| Belge | İçerik |
+|---|---|
+| [Mimari](docs/ARCHITECTURE.md) | Modüler monolit yapı, modüller, yetkilendirme, veri ve bildirim akışı |
+| [Modüller](docs/MODULES.md) | İşlevsel kapsam, roller ve yetki özeti |
+| [Geliştirme](docs/DEVELOPMENT.md) | Kurulum, ortam değişkenleri, testler, komutlar, sorun giderme |
+| [Dağıtım](docs/DEPLOYMENT.md) | Üretim gereksinimleri, web sunucusu, kuyruk/zamanlayıcı, yedekleme |
+| [Katkıda Bulunma](CONTRIBUTING.md) | Katkı akışı, kod standartları, PR kontrol listesi |
+| [Davranış Kuralları](CODE_OF_CONDUCT.md) | Topluluk ilkeleri |
+| [Güvenlik](SECURITY.md) | Açık bildirimi ve güvenlik notları |
 
-- `APP_URL`, `APP_ENV`, `APP_KEY`
-- `DB_CONNECTION`, `DB_*` — varsayılan SQLite; üretim için MySQL 8
-- `LITTCLINIC_ADMIN_NAME`, `LITTCLINIC_ADMIN_EMAIL`, `LITTCLINIC_ADMIN_PASSWORD`
-- `NETGSM_*` — SMS sağlayıcısı; boş bırakılırsa bildirimler `not configured` olarak kaydedilir
-- `WHATSAPP_*` — WhatsApp Business Platform; boş bırakılırsa SMS kanalı kullanılır
-
-## Test
-
-```bash
-cd backend && php artisan test          # PHPUnit, SQLite :memory:
-cd frontend && npm run typecheck        # vue-tsc
-cd frontend && npm run test:unit        # Vitest
-cd printer-agent && npm test            # Node test runner
-```
-
-## Etiket Yazıcı Ajanı
-
-`printer-agent/` klasörü, laboratuvar numune etiketlerini Zebra TLP 2844 (EPL2) yazıcıya gönderen bağımsız
-bir Node.js ajanıdır. Ayrıntılar için `printer-agent/README.md` dosyasına bakın. `config.json` cihaza özel
-token içerdiği için depoya eklenmez; `config.example.json` dosyasını kopyalayarak başlayın.
-
-## Docker (MySQL 8 + Redis)
+## Testler
 
 ```bash
-cd infrastructure/docker
-docker compose up -d
+# Backend (SQLite :memory:)
+cd backend
+php artisan test --compact
+vendor/bin/pint --format agent
+
+# Frontend
+cd frontend
+npm run typecheck
+npm run test:unit
+
+# Etiket yazıcı ajanı
+cd printer-agent
+node --test test/
 ```
 
-Ardından `backend/.env` içinde MySQL/Redis bağlantılarını etkinleştirin
-(`DB_CONNECTION=mysql`, `CACHE_STORE=redis`, `QUEUE_CONNECTION=redis`).
+> Backend CMS testleri için `cd backend && npm install && npm run build` önceden çalıştırılmış
+> olmalıdır. Ayrıntılar: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-## Dizin Yapısı
+## Katkıda Bulunma
 
-```
-backend/        Laravel API + kurumsal site + panel derlemesi (public/)
-frontend/       Vue 3 SPA (panel)
-printer-agent/  Windows/Linux etiket yazıcı ajanı
-infrastructure/ Docker compose (MySQL, Redis)
-```
+Her türlü hata düzeltmesi, yeni özellik, test, dokümantasyon ve çeviri katkısına açığız:
 
-## Lisans / Kullanım
+1. Depoyu fork edin ve `main` dışında bir dal açın (`feat/...`, `fix/...`, `docs/...`).
+2. Değişikliğinizi testleriyle birlikte ekleyin.
+3. Backend için `pint`, backend testleri, frontend için `typecheck` + `test:unit` çalıştırın.
+4. Pull Request açın ve [CONTRIBUTING.md](CONTRIBUTING.md) kontrol listesini doldurun.
 
-Bu depo örnek ve geliştirme amaçlı paylaşılmıştır. Kendi kurumunuz için kullanmadan önce güvenlik, KVKK,
-vergi ve sağlık mevzuatı gereksinimlerini kendi ortamınıza göre gözden geçirin.
+Gerçek hasta verisi, kişisel bilgi, `.env`, API anahtarı veya erişim belirteci paylaşmayın.
+Güvenlik açıklarını herkese açık issue yerine [SECURITY.md](SECURITY.md)’deki yolla bildirin.
+
+## Lisans
+
+Bu proje **MIT Lisansı** ile lisanslanmıştır; kullanabilir, değiştirebilir, dağıtabilir ve ticari
+olarak değerlendirebilirsiniz. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
