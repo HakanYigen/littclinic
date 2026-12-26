@@ -1,0 +1,67 @@
+# Bağımlılıklar
+/node_modules/
+/backend/node_modules/
+/backend/vendor/
+/frontend/node_modules/
+/printer-agent/node_modules/
+
+# Ortam ve sırlar
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.key
+*.pem
+auth.json
+
+# Veritabanı ve yedekler
+*.sqlite
+*.sqlite3
+/backend/database/*.sqlite*
+/backend/storage/app/backups/
+*.zip
+
+# Derleme çıktıları
+/frontend/dist/
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/coverage/
+/backend/public/build/
+/backend/public/assets/
+/backend/public/index.html
+/backend/public/manifest.webmanifest
+/backend/public/icon.svg
+/backend/public/sw.js
+/backend/public/hot
+/backend/public/storage
+/backend/bootstrap/cache/*.php
+!/backend/bootstrap/cache/.gitignore
+
+# Günlük ve geçici dosyalar
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+/backend/storage/framework/cache/data/*
+!/backend/storage/framework/cache/data/.gitignore
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.DS_Store
+Thumbs.db
+
+# IDE / ajan ayarları
+.idea/
+.vscode/
+.claude/
+.cursor/
+.codex/
+.zed/
+.mcp.json
+boost.json
+AGENTS.md
+CLAUDE.md

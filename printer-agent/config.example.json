@@ -1,0 +1,16 @@
+{
+  "apiUrl": "http://127.0.0.1:8000",
+  "deviceToken": "YONETIM-PANELINDEN-BIR-KEZ-ALINAN-TOKEN",
+  "pollIntervalMs": 5000,
+  "heartbeatIntervalMs": 60000,
+  "spoolDir": "./spool",
+  "transport": {
+    "mode": "file",
+    "fileDir": "./printed",
+    "printerName": "ZDesigner TLP 2844",
+    "portName": "USB001",
+    "devicePath": "",
+    "host": "192.168.1.50",
+    "port": 9100
+  }
+}

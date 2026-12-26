@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /kasa
+Disallow: /hastalar
+Disallow: /ayarlar
+
+Sitemap: https://littclinic.example/site/sitemap.xml

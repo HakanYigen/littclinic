@@ -1,0 +1,14 @@
+{
+  "name": "littclinic-printer-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LittClinic Zebra TLP 2844 printer agent (EPL2) — Windows masaüstü",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

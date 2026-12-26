@@ -1,0 +1,5 @@
+# Gizli yapılandırma ve yerel çıktılar
+config.json
+spool/
+printed/
+node_modules/
